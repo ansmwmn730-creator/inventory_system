@@ -1,0 +1,165 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sales Invoices</title>
+
+    <link rel="stylesheet" href="{% static 'css/sales.css' %}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="sales-container">
+
+    <div class="page-header">
+
+        <div>
+            <h1>Sales</h1>
+            <p>Manage your sales invoices.</p>
+        </div>
+
+        <a href="{% url 'sale_create' %}" class="btn btn-primary">
+            <i class="fas fa-plus"></i>
+            New Sale
+        </a>
+
+    </div>
+
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+
+    <div class="stats-card">
+
+        <div class="stats-icon">
+            <i class="fas fa-file-invoice-dollar"></i>
+        </div>
+
+        <div>
+            <h3>{{ sales.count }}</h3>
+            <p>Total Invoices</p>
+        </div>
+
+    </div>
+
+
+    <div class="content-card">
+
+        <div class="table-header">
+
+            <h2>Sales Invoices</h2>
+
+            <form method="GET" class="search-form">
+
+                <input
+                    type="text"
+                    name="q"
+                    value="{{ query }}"
+                    placeholder="Search invoices..."
+                >
+
+                <button type="submit">
+                    <i class="fas fa-search"></i>
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <div class="table-responsive">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Invoice</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Total Amount</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for sale in sales %}
+
+                    <tr>
+
+                        <td>{{ forloop.counter }}</td>
+
+                        <td>{{ sale.invoice_number }}</td>
+
+                        <td>{{ sale.customer.name }}</td>
+
+                        <td>{{ sale.sale_date|date:"Y-m-d H:i" }}</td>
+
+                        <td>{{ sale.total_amount }}</td>
+
+                        <td>
+
+                            <div class="actions">
+
+                                <a href="{% url 'sale_detail' sale.pk %}"
+                                   class="action-btn view"
+                                   title="View">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+
+
+                                {% if sale.status == 'completed' and user.role == 'admin' or sale.status == 'completed' and user.is_superuser %}
+
+                                    <a href="{% url 'sale_cancel' sale.pk %}"
+                                       class="action-btn delete"
+                                       title="Cancel Invoice">
+
+                                        <i class="fas fa-ban"></i>
+
+                                    </a>
+
+                                {% endif %}
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="empty-message">
+                            No sales invoices found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

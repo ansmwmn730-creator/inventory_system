@@ -1,0 +1,192 @@
+{% load static %}
+
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{{ sale.invoice_number }}</title>
+
+<link rel="stylesheet" href="{% static 'css/sales.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head><body><div class="sales-container"><div class="page-header no-print">
+
+    <div>
+        <h1>Sales Invoice</h1>
+        <p>{{ sale.invoice_number }}</p>
+    </div>
+
+    <div class="header-actions">
+
+        <button onclick="window.print()"
+                class="btn btn-primary">
+            <i class="fas fa-print"></i>
+            Print
+        </button>
+
+        {% if sale.status == 'completed' and user.is_superuser or sale.status == 'completed' and user.role == 'admin' %}
+
+        <a href="{% url 'sale_cancel' sale.pk %}"
+           class="btn btn-danger">
+            <i class="fas fa-ban"></i>
+            Cancel Invoice
+        </a>
+
+        {% endif %}
+
+        <a href="{% url 'sale_list' %}"
+           class="btn btn-secondary">
+            Back
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="invoice-card">
+
+    <div class="invoice-header">
+
+        <div>
+            <h2>Sales Invoice</h2>
+            <p>Inventory Management System</p>
+        </div>
+
+        <div class="invoice-number">
+            <strong>{{ sale.invoice_number }}</strong>
+            <p>{{ sale.sale_date|date:"Y-m-d H:i" }}</p>
+
+            {% if sale.status == 'completed' %}
+
+                <span class="status-badge status-completed">
+                    Completed
+                </span>
+
+            {% else %}
+
+                <span class="status-badge status-cancelled">
+                    Cancelled
+                </span>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    {% if sale.status == 'cancelled' %}
+
+    <div class="cancellation-info">
+
+        <h3>
+            <i class="fas fa-ban"></i>
+            Invoice Cancelled
+        </h3>
+
+        <p>
+            <strong>Cancellation Reason:</strong>
+            {{ sale.cancellation_reason }}
+        </p>
+
+        <p>
+            <strong>Cancelled By:</strong>
+            {{ sale.cancelled_by|default:"Unknown" }}
+        </p>
+
+        <p>
+            <strong>Cancellation Date:</strong>
+            {{ sale.cancelled_at|date:"Y-m-d H:i" }}
+        </p>
+
+    </div>
+
+    {% endif %}
+
+
+    <div class="invoice-info">
+
+        <div>
+            <strong>Customer</strong>
+            <p>{{ sale.customer.name }}</p>
+            <p>{{ sale.customer.phone }}</p>
+            <p>{{ sale.customer.email }}</p>
+        </div>
+
+        <div>
+            <strong>Created By</strong>
+            <p>{{ sale.created_by }}</p>
+        </div>
+
+    </div>
+
+
+    <div class="table-responsive">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Unit Price</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in sale.items.all %}
+
+                <tr>
+
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>{{ item.product.name }}</td>
+
+                    <td>{{ item.quantity }}</td>
+
+                    <td>{{ item.unit_price }}</td>
+
+                    <td>{{ item.total_price }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <div class="invoice-total">
+
+        <span>Total Amount</span>
+
+        <strong>{{ sale.total_amount }}</strong>
+
+    </div>
+
+
+    {% if sale.notes %}
+
+    <div class="invoice-notes">
+
+        <strong>Notes</strong>
+
+        <p>{{ sale.notes }}</p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</div>
+</body>
+</html>

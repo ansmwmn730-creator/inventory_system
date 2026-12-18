@@ -1,0 +1,71 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Overview</title>
+    <link rel="stylesheet" href="{% static 'css/inventory.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>Stock Overview</h1>
+            <p>Monitor your current inventory levels.</p>
+        </div>
+
+        <a href="{% url 'movement_list' %}" class="btn">
+            Stock Movements
+        </a>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>SKU</th>
+                    <th>Category</th>
+                    <th>Current Stock</th>
+                    <th>Stock Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.sku }}</td>
+                    <td>{{ product.category.name }}</td>
+                    <td>{{ product.stock_quantity }}</td>
+
+                    <td>
+                        {% if product.stock_quantity == 0 %}
+                            <span class="badge out">Out of Stock</span>
+                        {% elif product.is_low_stock %}
+                            <span class="badge" style="background:#fef3c7;color:#b45309;">
+                                Low Stock
+                            </span>
+                        {% else %}
+                            <span class="badge in">In Stock</span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="5">No products found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

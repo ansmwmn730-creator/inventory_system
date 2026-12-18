@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-danger text-white">
+            <h4>Cancel Sales Invoice</h4>
+        </div>
+
+        <div class="card-body">
+
+            <p>
+                Invoice Number:
+                <strong>{{ sale.invoice_number }}</strong>
+            </p>
+
+            <p class="text-danger">
+                Warning: Cancelling this invoice will restore
+                the sold quantities to inventory.
+            </p>
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Cancellation Reason
+                    </label>
+
+                    {{ form.reason }}
+
+                    {% for error in form.reason.errors %}
+                        <div class="text-danger">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="btn btn-danger">
+                    Confirm Cancellation
+                </button>
+
+                <a href="{% url 'sale_detail' sale.pk %}"
+                   class="btn btn-secondary">
+                    Back
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,47 @@
+body {
+    background: #f5f6fa;
+    font-family: Arial, sans-serif;
+}
+
+.product-card,
+.form-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 15px rgba(0,0,0,.04);
+}
+
+.search-input {
+    max-width: 400px;
+    padding: 12px;
+}
+
+.table th {
+    color: #777;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.table td {
+    white-space: nowrap;
+}
+
+.form-card {
+    max-width: 750px;
+    margin: auto;
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    margin-top: 7px;
+}
+
+.form-card p {
+    margin-bottom: 18px;
+}
