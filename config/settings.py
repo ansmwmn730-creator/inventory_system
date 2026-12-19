@@ -138,10 +138,12 @@ USE_TZ = True
 
 
 # Static files
-
 STATIC_URL = '/static/'
 
-STATIC_ROOT = Path.home() / 'inventory_staticfiles'
+if DEBUG:
+    STATIC_ROOT = Path.home() / 'inventory_staticfiles'
+else:
+    STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
@@ -184,8 +186,8 @@ if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
-    
-    
+
+
 # Logging
 
 LOGGING = {
