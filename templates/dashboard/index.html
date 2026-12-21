@@ -204,6 +204,37 @@
             margin-top: 18px;
         }
 
+        /* Demo Version Notice */
+
+        .demo-banner {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #fff8e7;
+            border: 1px solid #f2d28b;
+            border-left: 5px solid #e5a000;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+        }
+
+        .demo-banner i {
+            font-size: 25px;
+            color: #d99a00;
+        }
+
+        .demo-banner strong {
+            display: block;
+            color: #805500;
+            font-size: 15px;
+        }
+
+        .demo-banner p {
+            margin: 4px 0 0;
+            color: #856b38;
+            font-size: 13px;
+        }
+
         /* Mobile Responsive */
 
         @media (max-width: 768px) {
@@ -292,6 +323,23 @@
 
             .dashboard-heading h2 {
                 font-size: 23px;
+            }
+
+            .demo-banner {
+                padding: 12px;
+                gap: 10px;
+            }
+
+            .demo-banner i {
+                font-size: 21px;
+            }
+
+            .demo-banner strong {
+                font-size: 13px;
+            }
+
+            .demo-banner p {
+                font-size: 11px;
             }
         }
 
@@ -400,6 +448,24 @@
 
 
     {% block content %}
+
+    <!-- Demo Version Notice -->
+
+    <div class="demo-banner">
+
+        <i class="fas fa-info-circle"></i>
+
+        <div>
+            <strong>Demo Version</strong>
+
+            <p>
+                This product is for demonstration purposes only.
+                All data is provided for testing purposes.
+            </p>
+        </div>
+
+    </div>
+
 
     <!-- Dashboard Heading -->
 
@@ -566,8 +632,6 @@
                                     Your sales activity will appear here.
                                     Start by adding products and creating your first sale.
                                 </p>
-
-                                <!-- Updated Buttons -->
 
                                 <div class="empty-state-actions">
 

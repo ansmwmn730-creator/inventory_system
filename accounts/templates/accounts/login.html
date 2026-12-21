@@ -15,9 +15,22 @@
 
 <div class="login-container">
 
+    <div class="demo-notice">
+        <strong>Demo Version</strong>
+        <p>This product is for demonstration purposes only.</p>
+    </div>
+
     <h1>Welcome Back</h1>
 
     <p>Login to your account</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="error">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
 
     <form method="POST">
 
@@ -43,7 +56,62 @@
 
     </form>
 
+    <div class="demo-divider">
+        <span>OR</span>
+    </div>
+
+    <form method="POST" action="{% url 'demo_login' %}">
+        {% csrf_token %}
+
+        <button type="submit" class="demo-button">
+            Login with Demo Account
+        </button>
+    </form>
+
 </div>
+
+<style>
+.demo-notice {
+    background: #fff4df;
+    border-left: 4px solid #e5a000;
+    padding: 12px;
+    margin-bottom: 25px;
+    border-radius: 6px;
+    color: #805500;
+}
+
+.demo-notice strong {
+    font-size: 14px;
+}
+
+.demo-notice p {
+    font-size: 12px;
+    margin: 5px 0 0;
+}
+
+.demo-divider {
+    text-align: center;
+    margin: 20px 0;
+    color: #999;
+    font-size: 13px;
+}
+
+.demo-button {
+    width: 100%;
+    background: #198754;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.demo-button:hover {
+    background: #146c43;
+}
+</style>
 
 </body>
 </html>

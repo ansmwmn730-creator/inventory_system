@@ -140,10 +140,7 @@ USE_TZ = True
 # Static files
 STATIC_URL = '/static/'
 
-if DEBUG:
-    STATIC_ROOT = Path.home() / 'inventory_staticfiles'
-else:
-    STATIC_ROOT = BASE_DIR / 'staticfiles'
+STATIC_ROOT = Path.home() / 'inventory_staticfiles'
 
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
@@ -154,7 +151,11 @@ STORAGES = {
         'BACKEND': 'django.core.files.storage.FileSystemStorage',
     },
     'staticfiles': {
-        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
+        'BACKEND': (
+            'whitenoise.storage.CompressedStaticFilesStorage'
+            if DEBUG
+            else 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+        ),
     },
 }
 
