@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inventory Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        body {
+            background: #f5f6fa;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: #172033;
+            color: white;
+            padding: 25px 15px;
+            z-index: 1050;
+            overflow-y: auto;
+            transition: transform .3s ease;
+        }
+
+        .sidebar h4 {
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #aab4c8;
+            text-decoration: none;
+            padding: 13px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            transition: .2s;
+        }
+
+        .sidebar a i {
+            width: 22px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #293750;
+            color: white;
+        }
+
+        .sidebar form {
+            margin: 0;
+        }
+
+        .sidebar form button {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            color: #aab4c8;
+            padding: 13px;
+            margin-bottom: 8px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            text-align: left;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .sidebar form button i {
+            width: 22px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar form button:hover {
+            background: #293750;
+            color: white;
+        }
+
+        /* Main Content */
+
+        .main {
+            margin-left: 250px;
+            padding: 30px;
+            transition: margin .3s ease;
+        }
+
+        /* Statistics Cards */
+
+        .stat-card {
+            position: relative;
+            overflow: hidden;
+            padding: 23px;
+            border-radius: 16px;
+            height: 100%;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,.08);
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 22px rgba(0,0,0,.14);
+        }
+
+        /* Decorative Circle */
+
+        .stat-card::after {
+            content: "";
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.12);
+            right: -35px;
+            top: -40px;
+        }
+
+        /* Products - Green */
+
+        .stat-products {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        /* Sales - Orange */
+
+        .stat-sales {
+            background: linear-gradient(135deg, #f59e0b, #ea580c);
+        }
+
+        /* Revenue - Blue */
+
+        .stat-revenue {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+        }
+
+        /* Low Stock - Red */
+
+        .stat-low-stock {
+            background: linear-gradient(135deg, #f43f5e, #e11d48);
+        }
+
+        /* Card Content */
+
+        .stat-card i {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background: rgba(255,255,255,.2);
+            border-radius: 12px;
+            color: white;
+            font-size: 22px;
+            margin-bottom: 18px;
+        }
+
+        .stat-card p {
+            color: rgba(255,255,255,.9) !important;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card h3 {
+            color: white;
+            font-size: 29px;
+            font-weight: 800;
+            margin: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Content Card */
+
+        .content-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+            box-shadow: 0 2px 12px rgba(0,0,0,.04);
+        }
+
+        /* Quick Actions */
+
+        .quick-actions {
+            margin-top: 25px;
+        }
+
+        .quick-action {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: white;
+            border: 1px solid #e9edf5;
+            border-radius: 12px;
+            color: #172033;
+            text-decoration: none;
+            transition: .2s;
+            height: 100%;
+        }
+
+        .quick-action:hover {
+            border-color: #536dfe;
+            color: #536dfe;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,.05);
+        }
+
+        .quick-action i {
+            font-size: 21px;
+            color: #536dfe;
+        }
+
+        .quick-action span {
+            font-weight: 600;
+        }
+
+        /* Mobile Header */
+
+        .mobile-header {
+            display: none;
+        }
+
+        .sidebar-overlay {
+            display: none;
+        }
+
+        /* Empty State */
+
+        .empty-state {
+            padding: 30px 15px;
+            text-align: center;
+        }
+
+        .empty-state i {
+            font-size: 42px;
+            color: #c5ccda;
+            margin-bottom: 15px;
+        }
+
+        /* Empty State Buttons */
+
+        .empty-state-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        /* Demo Version Notice */
+
+        .demo-banner {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #fff8e7;
+            border: 1px solid #f2d28b;
+            border-left: 5px solid #e5a000;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+        }
+
+        .demo-banner i {
+            font-size: 25px;
+            color: #d99a00;
+        }
+
+        .demo-banner strong {
+            display: block;
+            color: #805500;
+            font-size: 15px;
+        }
+
+        .demo-banner p {
+            margin: 4px 0 0;
+            color: #856b38;
+            font-size: 13px;
+        }
+
+        /* Mobile Responsive */
+
+        @media (max-width: 768px) {
+
+            .sidebar {
+                width: 270px;
+                transform: translateX(-100%);
+                padding: 25px 15px;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .sidebar h4 {
+                font-size: 22px;
+                margin-bottom: 30px;
+            }
+
+            .sidebar a {
+                text-align: left;
+                font-size: 15px;
+            }
+
+            .sidebar a i {
+                font-size: 17px;
+            }
+
+            .sidebar form button {
+                text-align: left;
+                font-size: 15px;
+            }
+
+            .sidebar form button i {
+                font-size: 17px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 15px;
+            }
+
+            .mobile-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                background: white;
+                padding: 13px 16px;
+                border-radius: 10px;
+                margin-bottom: 22px;
+                box-shadow: 0 2px 10px rgba(0,0,0,.04);
+            }
+
+            .menu-toggle {
+                border: none;
+                background: #172033;
+                color: white;
+                width: 40px;
+                height: 40px;
+                border-radius: 8px;
+                font-size: 18px;
+            }
+
+            .sidebar-overlay {
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,.45);
+                z-index: 1040;
+            }
+
+            .sidebar-overlay.show {
+                display: block;
+            }
+
+            .stat-card {
+                padding: 18px;
+            }
+
+            .stat-card h3 {
+                font-size: 25px;
+            }
+
+            .stat-card i {
+                width: 43px;
+                height: 43px;
+                font-size: 19px;
+                margin-bottom: 14px;
+            }
+
+            .content-card {
+                padding: 17px;
+            }
+
+            .quick-action {
+                padding: 13px;
+            }
+
+            .dashboard-heading h2 {
+                font-size: 23px;
+            }
+
+            .demo-banner {
+                padding: 12px;
+                gap: 10px;
+            }
+
+            .demo-banner i {
+                font-size: 21px;
+            }
+
+            .demo-banner strong {
+                font-size: 13px;
+            }
+
+            .demo-banner p {
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 400px) {
+
+            .dashboard-heading h2 {
+                font-size: 21px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-card h3 {
+                font-size: 22px;
+            }
+
+            .stat-card p {
+                font-size: 12px;
+            }
+
+            .quick-action {
+                font-size: 13px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar" id="sidebar">
+
+    <h4>
+        <i class="fas fa-boxes"></i> IMS
+    </h4>
+
+    <a href="/" class="active" title="Dashboard">
+        <i class="fas fa-chart-line"></i>
+        <span>Dashboard</span>
+    </a>
+
+    <a href="{% url 'product_list' %}" title="Products">
+        <i class="fas fa-box"></i>
+        <span>Products</span>
+    </a>
+
+    <a href="{% url 'movement_list' %}" title="Inventory">
+        <i class="fas fa-warehouse"></i>
+        <span>Inventory</span>
+    </a>
+
+    <a href="{% url 'stock_overview' %}" title="Stock Overview">
+        <i class="fas fa-chart-pie"></i>
+        <span>Stock Overview</span>
+    </a>
+
+    <a href="{% url 'sale_list' %}" title="Sales">
+        <i class="fas fa-shopping-cart"></i>
+        <span>Sales</span>
+    </a>
+
+    <a href="{% url 'purchase_list' %}" title="Purchases">
+        <i class="fas fa-truck"></i>
+        <span>Purchases</span>
+    </a>
+
+    <a href="{% url 'customer_list' %}" title="Customers">
+        <i class="fas fa-users"></i>
+        <span>Customers</span>
+    </a>
+
+    <a href="{% url 'report_dashboard' %}" title="Reports">
+        <i class="fas fa-chart-bar"></i>
+        <span>Reports</span>
+    </a>
+
+    <form method="POST" action="{% url 'logout' %}" class="logout-form">
+        {% csrf_token %}
+
+        <button type="submit" title="Logout">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+        </button>
+    </form>
+
+</div>
+
+
+<!-- Sidebar Overlay -->
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+<!-- Main -->
+
+<div class="main">
+
+    <!-- Mobile Header -->
+
+    <div class="mobile-header">
+
+        <button class="menu-toggle" id="menuToggle" type="button">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <strong>Inventory System</strong>
+
+        <i class="fas fa-user-circle fa-2x text-secondary"></i>
+
+    </div>
+
+
+    {% block content %}
+
+    <!-- Demo Version Notice -->
+
+    <div class="demo-banner">
+
+        <i class="fas fa-info-circle"></i>
+
+        <div>
+            <strong>Demo Version</strong>
+
+            <p>
+                This product is for demonstration purposes only.
+                All data is provided for testing purposes.
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- Dashboard Heading -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4 dashboard-heading">
+
+        <div>
+            <h2>Dashboard</h2>
+            <p class="text-muted">Welcome to your inventory system</p>
+        </div>
+
+        <div class="d-none d-md-block">
+            <i class="fas fa-user-circle fa-2x text-secondary"></i>
+        </div>
+
+    </div>
+
+
+    <!-- Quick Actions -->
+
+    <div class="quick-actions">
+
+        <h5 class="mb-3">Quick Actions</h5>
+
+        <div class="row g-3">
+
+            <div class="col-6 col-lg-3">
+                <a href="{% url 'product_list' %}" class="quick-action">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Manage Products</span>
+                </a>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <a href="{% url 'customer_list' %}" class="quick-action">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Manage Customers</span>
+                </a>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <a href="{% url 'sale_list' %}" class="quick-action">
+                    <i class="fas fa-cart-plus"></i>
+                    <span>View Sales</span>
+                </a>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <a href="{% url 'purchase_list' %}" class="quick-action">
+                    <i class="fas fa-truck-loading"></i>
+                    <span>View Purchases</span>
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Statistics -->
+
+    <div class="row g-3 mt-3">
+
+        <!-- Total Products -->
+
+        <div class="col-6 col-xl-3">
+            <div class="stat-card stat-products">
+
+                <i class="fas fa-box"></i>
+
+                <p>Total Products</p>
+
+                <h3>{{ total_products }}</h3>
+
+            </div>
+        </div>
+
+
+        <!-- Total Sales -->
+
+        <div class="col-6 col-xl-3">
+            <div class="stat-card stat-sales">
+
+                <i class="fas fa-shopping-cart"></i>
+
+                <p>Total Sales</p>
+
+                <h3>{{ total_sales }}</h3>
+
+            </div>
+        </div>
+
+
+        <!-- Total Revenue -->
+
+        <div class="col-6 col-xl-3">
+            <div class="stat-card stat-revenue">
+
+                <i class="fas fa-dollar-sign"></i>
+
+                <p>Total Revenue</p>
+
+                <h3>${{ total_revenue|floatformat:2 }}</h3>
+
+            </div>
+        </div>
+
+
+        <!-- Low Stock -->
+
+        <div class="col-6 col-xl-3">
+            <div class="stat-card stat-low-stock">
+
+                <i class="fas fa-exclamation-triangle"></i>
+
+                <p>Low Stock</p>
+
+                <h3>{{ low_stock }}</h3>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Recent Sales -->
+
+    <div class="content-card">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <h5>Recent Sales</h5>
+
+            <a href="{% url 'sale_list' %}" class="btn btn-sm btn-primary">
+                View All
+            </a>
+
+        </div>
+
+        <div class="table-responsive mt-3">
+
+            <table class="table table-hover">
+
+                <thead>
+                    <tr>
+                        <th>Invoice</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for sale in recent_sales %}
+
+                    <tr>
+
+                        <td>
+                            <a href="{% url 'sale_detail' sale.pk %}">
+                                {{ sale.invoice_number }}
+                            </a>
+                        </td>
+
+                        <td>{{ sale.customer.name }}</td>
+
+                        <td>{{ sale.sale_date|date:"Y-m-d" }}</td>
+
+                        <td>${{ sale.total_amount|floatformat:2 }}</td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Completed
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="5">
+
+                            <div class="empty-state">
+
+                                <i class="fas fa-receipt"></i>
+
+                                <h5>No Sales Yet</h5>
+
+                                <p class="text-muted">
+                                    Your sales activity will appear here.
+                                    Start by adding products and creating your first sale.
+                                </p>
+
+                                <div class="empty-state-actions">
+
+                                    <a href="{% url 'product_list' %}" class="btn btn-primary btn-sm">
+                                        <i class="fas fa-box"></i>
+                                        View Products
+                                    </a>
+
+                                    <a href="{% url 'sale_list' %}" class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-shopping-cart"></i>
+                                        Go to Sales
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    {% endblock %}
+
+</div>
+
+
+<!-- Mobile Sidebar Script -->
+
+<script>
+
+    const sidebar = document.getElementById('sidebar');
+    const menuToggle = document.getElementById('menuToggle');
+    const overlay = document.getElementById('sidebarOverlay');
+
+    function openSidebar() {
+        sidebar.classList.add('open');
+        overlay.classList.add('show');
+    }
+
+    function closeSidebar() {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('show');
+    }
+
+    menuToggle.addEventListener('click', function () {
+
+        if (sidebar.classList.contains('open')) {
+            closeSidebar();
+        } else {
+            openSidebar();
+        }
+
+    });
+
+    overlay.addEventListener('click', closeSidebar);
+
+    document.addEventListener('keydown', function (event) {
+
+        if (event.key === 'Escape') {
+            closeSidebar();
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
