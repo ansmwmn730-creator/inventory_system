@@ -480,19 +480,52 @@
 		}
 		
 		@media (max-width: 768px) {
-    		.mobile-header {
-      	  position: relative;
-        	justify-content: flex-start;
-   		 }
+    .mobile-header {
+        position: relative;
+        justify-content: center;
+        flex-direction: row;
+    }
 
-    		.mobile-header strong {
-        	position: absolute;
-        	left: 50%;
-        	transform: translateX(-50%);
-        	margin: 0;
-        	white-space: nowrap;
-    		}
-		}
+    .mobile-header strong {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        white-space: nowrap;
+    }
+
+    .mobile-header .menu-toggle {
+        position: absolute;
+        left: 16px;
+    }
+}
+
+	@media (max-width: 768px) {
+    .mobile-header {
+        height: 65px;
+        min-height: 65px;
+        padding: 8px 16px;
+        position: relative;
+        box-sizing: border-box;
+        align-items: center;
+    }
+
+    .mobile-header strong {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        white-space: nowrap;
+    }
+
+    .mobile-header .menu-toggle {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 45px;
+        height: 45px;
+        margin: 0;
+    }
+}
 
     </style>
 </head>
@@ -753,7 +786,7 @@
                                     </td>
 
                                     <td>
-                                        ${{ sale.total_amount|floatformat:2 }}
+                                        ${{ sale.total_invoice|floatformat:2 }}
                                     </td>
 
                                     <td>
